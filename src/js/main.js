@@ -29,10 +29,44 @@ gsap.ticker.lagSmoothing(0)
 window.Alpine = Alpine
 Alpine.start()
 
+// ─── Header hide/show on scroll ─────────────────────────────
+
+function initHeader() {
+  const header = document.querySelector('header')
+  if (!header) return
+  let lastScroll = 0
+  ScrollTrigger.create({
+    start: 'top -80',
+    onUpdate: (self) => {
+      const currentScroll = self.scroll()
+      if (currentScroll > lastScroll && currentScroll > 200) {
+        header.style.transform = 'translateY(-100%)'
+        header.style.transition = 'transform 0.3s ease'
+      } else {
+        header.style.transform = 'translateY(0)'
+        header.style.transition = 'transform 0.3s ease'
+      }
+      lastScroll = currentScroll
+    }
+  })
+}
+
 // ─── GSAP Scroll Animations ─────────────────────────────────
 
 // Wait for DOM
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (prefersReducedMotion) {
+    // Make all elements visible without animation
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger-children > *').forEach(el => {
+      el.style.opacity = '1'
+      el.style.transform = 'none'
+    })
+    // Skip decorative animations but keep header behavior below
+    initHeader()
+    return
+  }
 
   // Reveal from bottom
   gsap.utils.toArray('.reveal').forEach(el => {
@@ -111,6 +145,20 @@ document.addEventListener('DOMContentLoaded', () => {
     })
   })
 
+  // Parallax on hero backgrounds — accentuated
+  gsap.utils.toArray('.parallax-hero').forEach(el => {
+    gsap.to(el, {
+      yPercent: 15,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.closest('section'),
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      }
+    })
+  })
+
   // Parallax effect on images with .parallax class
   gsap.utils.toArray('.parallax').forEach(el => {
     gsap.to(el, {
@@ -118,6 +166,48 @@ document.addEventListener('DOMContentLoaded', () => {
       ease: 'none',
       scrollTrigger: {
         trigger: el.parentElement,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      }
+    })
+  })
+
+  // Parallax fast — top image moves up faster (overlapping photos effect)
+  gsap.utils.toArray('.parallax-fast').forEach(el => {
+    gsap.to(el, {
+      yPercent: -40,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.parentElement,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      }
+    })
+  })
+
+  // Overlapping photos — photo 1 (background) subtle parallax
+  gsap.utils.toArray('.parallax-photo-1').forEach(el => {
+    gsap.to(el, {
+      yPercent: -20,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.closest('section'),
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      }
+    })
+  })
+
+  // Overlapping photos — photo 2 (portrait) strong upward movement
+  gsap.utils.toArray('.parallax-photo-2').forEach(el => {
+    gsap.to(el, {
+      y: -300,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: el.closest('section'),
         start: 'top bottom',
         end: 'bottom top',
         scrub: true,
@@ -134,25 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     delay: 0.1,
   })
 
-  // Header hide/show on scroll
-  const header = document.querySelector('header')
-  if (header) {
-    let lastScroll = 0
-    ScrollTrigger.create({
-      start: 'top -80',
-      onUpdate: (self) => {
-        const currentScroll = self.scroll()
-        if (currentScroll > lastScroll && currentScroll > 200) {
-          header.style.transform = 'translateY(-100%)'
-          header.style.transition = 'transform 0.3s ease'
-        } else {
-          header.style.transform = 'translateY(0)'
-          header.style.transition = 'transform 0.3s ease'
-        }
-        lastScroll = currentScroll
-      }
-    })
-  }
+  initHeader()
 })
 
 // ─── Gallery Filter + GLightbox ─────────────────────────────

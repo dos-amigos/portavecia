@@ -38,12 +38,30 @@ tabs:
       secondi:
         extends: fields/dishes
         label: Secondi Piatti
-  zuppe:
-    label: Zuppe
+  contorni:
+    label: Contorni
     fields:
-      zuppe:
+      contorni:
         extends: fields/dishes
-        label: Zuppe
+        label: Contorni
+  taglieri:
+    label: Taglieri
+    fields:
+      taglieri:
+        extends: fields/dishes
+        label: I Nostri Taglieri
+  snack:
+    label: Snack
+    fields:
+      snack:
+        extends: fields/dishes
+        label: Snack
+  cicheti:
+    label: Cicheti
+    fields:
+      cicheti:
+        extends: fields/dishes
+        label: Cicheti Piconguèi
   dolci:
     label: Dolci
     fields:

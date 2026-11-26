@@ -12,9 +12,9 @@ Build a bilingual (IT/EN) multi-page website for Porta Vecia enoteca using Kirby
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation and Global Layout** - Kirby 5 multilingual setup, Vite/Tailwind pipeline, header/footer/nav, language switch, responsive base, cookie consent
-- [ ] **Phase 2: Core Pages** - Homepage, Chi Siamo, Menu, Vini, and Contatti pages with full content models, templates, and bilingual content
-- [ ] **Phase 3: Engagement Features** - Photo gallery with lightbox/categories and events page with management
+- [x] **Phase 1: Foundation and Global Layout** - Kirby 5 multilingual setup, Vite/Tailwind pipeline, header/footer/nav, language switch, responsive base, cookie consent (completed 2026-04-08)
+- [x] **Phase 2: Core Pages** - Homepage, Chi Siamo, Menu, Vini, and Contatti pages with full content models, templates, and bilingual content (completed 2026-04-08)
+- [x] **Phase 3: Engagement Features** - Photo gallery with lightbox/categories and events page with management (completed 2026-04-09)
 - [x] **Phase 4: SEO and Performance** - Meta tags, structured data, hreflang, image optimization, lazy loading (completed 2026-04-09)
 
 ## Phase Details
@@ -80,7 +80,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation and Global Layout | 0/3 | Not started | - |
-| 2. Core Pages | 0/TBD | Not started | - |
-| 3. Engagement Features | 1/2 | In progress | - |
-| 4. SEO and Performance | 2/2 | Complete   | 2026-04-09 |
+| 1. Foundation and Global Layout | 3/3 | Complete | 2026-04-08 |
+| 2. Core Pages | TBD/TBD | Complete | 2026-04-08 |
+| 3. Engagement Features | 2/2 | Complete | 2026-04-09 |
+| 4. SEO and Performance | 2/2 | Complete | 2026-04-09 |
